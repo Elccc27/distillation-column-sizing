@@ -1,24 +1,7 @@
-"""Independent Python cross-check of distillation_column_sizing.xlsx.
-
-Reads the inputs straight from the workbook's Inputs sheet, recomputes the
-full sieve-tray sizing for both columns (LPC and HPC, top and bottom
-sections) from first principles in Python, recalculates the workbook with
-LibreOffice, and compares:
-  (a) each Excel value against the Python reference (tolerance 2% relative,
-      0.5 percentage points absolute on flooding %);
-  (b) each Excel PASS/FAIL flag against the Python verdict;
-  (c) the Results sheet headline values against the Python reference.
-The report comparisons (condenser duty vs report Table 5, report diameters)
-are printed as information: the condenser check is a genuine validation of
-the flow basis (5% tolerance), the reboiler and report-diameter comparisons
-are documented disagreements, not failures (see README).
-
-Report source: CENG 124B final report, Group B07, SPR 2026 — Table 4 (Zone 4
-mass balance, p.11), Table 5 (Unit Operations Summary, p.12), Sizing and
-Materials (p.18).
-
-Usage:  python3 validate_sizing.py [path/to/distillation_column_sizing.xlsx]
-"""
+# Check my column sizing workbook.
+# I redo the sieve-tray sizing for both columns in Python,
+# recalculate the workbook with LibreOffice, and compare.
+# Usage: python3 validate_sizing.py [path/to/distillation_column_sizing.xlsx]
 import math
 import os
 import subprocess
@@ -31,7 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 XLSX = sys.argv[1] if len(sys.argv) > 1 else os.path.join(
     HERE, "distillation_column_sizing.xlsx")
 
-# ------------------------------------------------------------------ inputs
+# inputs
 wb_in = openpyxl.load_workbook(XLSX, data_only=True)
 inp = wb_in["Inputs"]
 B = lambda row: inp.cell(row=row, column=2).value
@@ -64,7 +47,7 @@ REP_QC_L, REP_QR_L = B(96), B(97)
 REP_QC_H, REP_QR_H = B(98), B(99)
 BR_QR_L, BR_QR_H = B(103), B(104)
 
-# ------------------------------------------------------- Python reference
+# Python reference
 # flows (kmol/h), recomputed from the component inputs
 F_L = F_H2O + F_IPA + F_C3H6 + F_C3H8
 B_L = B_H2O + B_IPA_L
@@ -172,7 +155,7 @@ PY = {
                        TF_H, TFS_H, CP_H, LAMF_H, PROP["HPC_T"], PROP["HPC_B"], PASS_H),
 }
 
-# ------------------------------------------- recalculate workbook (LibreOffice)
+# recalculate workbook (LibreOffice)
 tmpdir = tempfile.mkdtemp(prefix="sizing_recalc_")
 profile = os.path.join(tmpdir, "lo_profile")
 cmd = ["soffice", "--headless", "--norestore",
@@ -191,7 +174,7 @@ calc = wb_xl["Calculations"]
 res = wb_xl["Results"]
 inp_xl = wb_xl["Inputs"]
 
-# ------------------------------------------------------------------- compare
+# compare
 REL = 0.02        # 2% relative
 ABS_FLOOD = 0.5   # 0.5 percentage points on flooding %
 npass = nfail = 0
@@ -422,6 +405,6 @@ for name in ("LPC", "HPC"):
           f"residence {sT['res']}/{sB['res']}")
 print(f"{npass} passed, {nfail} failed")
 if nfail == 0:
-    print("ALL CHECKS PASSED — Excel and Python agree.")
+    print("ALL CHECKS PASSED: Excel and Python agree.")
     sys.exit(0)
 sys.exit(1)
