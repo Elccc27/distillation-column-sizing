@@ -5,7 +5,6 @@ I led the distillation section of my capstone, a 40,000 MT/yr isopropanol plant.
 ## Files
 
 - `distillation_column_sizing.xlsx`: the calculator (Inputs, Calculations, Results, Worked example)
-- `validate_sizing.py`: a Python script I use to recompute every key result and compare it with the workbook. 222 checks pass.
 
 ## Where my numbers come from
 
