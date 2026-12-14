@@ -67,7 +67,7 @@ I also compared my diameters with our report. Our report LPC diameter of 3.83 m 
 
 ## Numbers in our report I had to think about
 
-1. **LPC reboiler duty.** Our report table says 28,832 kW. My energy balance from the stream data gives 18,233 kW. I use 18.2 MW. A 4.8 MW reboiler, which appears in one summary, cannot sustain a 6.6 MW condenser with a 25 C feed, so that value cannot be right.
+1. **LPC reboiler duty.** Our report table says 28,832 kW. My energy balance from the stream data gives 18,233 kW. I use 18.2 MW. The 4.8 MW in one of our summaries was our midterm number. Later I redid the energy balance from the stream data, got 18.2 MW, and updated it.
 2. **Mass balance.** Our stream table does not fully close. Outputs are 5,260.6 MT/yr short of inputs, and IPA out exceeds IPA in by 114.9 MT/yr. That is why one component flow in my basis is slightly negative. I kept the printed flows and flagged it.
 3. **Heights.** Our report heights match the tray stack alone. My totals add top disengagement and bottom sump, so mine are taller.
 
